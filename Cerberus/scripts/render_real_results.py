@@ -309,6 +309,12 @@ def _summary_table(results: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _drop_dates(text: str) -> str:
+    """Show time of day only; the full timestamps stay in real_results.json."""
+    text = re.sub(r"\d{4}-\d{2}-\d{2}T(\d{2}:\d{2}:\d{2})(?:\.\d+)?\+00:00", r"\1 UTC", text)
+    return re.sub(r"\b\d{4}-\d{2}-\d{2}\b ?", "", text)
+
+
 def render_markdown(source: str, data: dict[str, Any]) -> str:
     results = data["results"]
     replacements = {
@@ -332,7 +338,7 @@ def render_markdown(source: str, data: dict[str, Any]) -> str:
         if token not in source:
             raise ValueError(f"Missing expected report placeholder: {token}")
         source = source.replace(token, value)
-    return source
+    return _drop_dates(source)
 
 
 def main() -> int:

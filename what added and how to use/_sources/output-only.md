@@ -1,6 +1,6 @@
 # Output only
 
-**Run date: 2 November 2026 (Cairo) · Latest all-tools run: 2026-11-02 15:55 UTC**
+**Latest all-tools run: 15:55 UTC**
 
 This PDF contains only the output: what each tool printed, what the saved results say, and what the local lab and tests printed. It does not repeat how to use the tools; the guides cover that. Each block is labelled with how the result was produced:
 
@@ -175,8 +175,8 @@ Step 1 is LOCAL LAB with a SIMULATED Metasploit step. Step 2 is the automated te
 
 | Run | Result | When |
 |---|---|---|
-| Tool, framework and beginner-lab tests, no database (`--noconftest`, `-k "not persist"`) | **228 passed**, 2 deselected | 2 Nov 2026, as part of the demo run |
-| Full backend suite (temporary PostgreSQL and Redis, removed afterwards) | **385 passed** | 2 Nov 2026, after the last code change |
+| Tool, framework and beginner-lab tests, no database (`--noconftest`, `-k "not persist"`) | **228 passed**, 2 deselected | Demo run |
+| Full backend suite (temporary PostgreSQL and Redis, removed afterwards) | **385 passed** | After the last code change |
 
 ## 6. Local expansion: more output (nothing new contacted)
 

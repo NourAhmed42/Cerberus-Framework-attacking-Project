@@ -1,6 +1,6 @@
 # Shawky عمل ايه
 
-**آخر تحديث: 2 نوفمبر 2026 (توقيت القاهرة)**
+**آخر تحديث: بعد كل تغيير**
 
 هذا الملف يجمع كل حاجه اتعملت في مشروع Cerberus: ايه هي، ليه موجودة، وازاي تستخدمها خطوة بخطوة على Mac (zsh) وWindows (PowerShell).
 
@@ -245,7 +245,7 @@ $env:SQLMAP_PATH = "$HOME\sqlmap\sqlmap.py"
 - `docs/real_results.json`: البيانات المحفوظة.
 - `docs/real result.pdf`: التقرير المبني منها (المكرر في مجلد الدليل).
 - `scripts/render_real_results.py`: الكود اللي بيبني التقرير.
-- `docs/all_tools_result/run-all-tools.json`: ناتج تشغيل 2 نوفمبر.
+- `docs/all_tools_result/run-all-tools.json`: ناتج تشغيل الأدوات الثلاث.
 
 **إعادة بناء التقرير:**
 
@@ -259,7 +259,7 @@ Windows:
 .\backend\.venv\Scripts\python.exe scripts\render_real_results.py
 ```
 
-**أهم النتايج (2 نوفمبر 2026):**
+**أهم النتايج:**
 - Nmap على `scanme.nmap.org`: منافذ 22 و80 و443 مفتوحة.
 - sqlmap على SekuMart: تم اكتشاف الحقن في `id`.
 - Metasploit على جهازك: وجد المنفذ المفتوح.
@@ -297,21 +297,19 @@ Set-Location ..
 | الملف | بيعمل ايه |
 |---|---|
 | `Attack framework/frameworks added.pdf` | شرح الإطار والوحدات والقواعد |
-| `Nmap/nmap integration and how to use (2026-11-02).pdf` | دليل Nmap |
-| `sqlmap/sqlmap integration and how to use (2026-11-02).pdf` | دليل sqlmap |
-| `Metasploit/metasploit added files.pdf` | الملفات المضافة لـ Metasploit |
-| `Metasploit/metasploit how to use.pdf` | دليل استخدام Metasploit |
-| `Metasploit/metasploit steps to check up.pdf` | خطوات التأكد من Metasploit |
 | `Beginner guide/how to run the tools as beginner.pdf` | دليل المبتدئ بالإنجليزي |
 | `Beginner guide/how to run the tools as beginner (arabic).pdf` | دليل المبتدئ بالعربي |
 | `VS Code terminal/vscode terminal verification steps.pdf` | خطوات التحقق في الطرفية |
 | `VS Code terminal/vscode tools test.pdf` | العرض الكامل وشرح الأوامر |
 | `VS Code terminal/vscode tools test - python commands (arabic).pdf` | شرح أوامر Python بالعربي |
 | `Real results/real result.pdf` | النتايج الحقيقية |
-| `Real results/all tools result/run all the tools.pdf` | دليل تشغيل الأدوات الثلاث مع بعض |
+| `Real results/output only.pdf` | الـ output الفعلي لكل الأدوات (المواقع المسموحة + المعمل المحلي + الاختبارات) |
+| `Nmap/nmap features and how to use.pdf` | كل features الـ Nmap وطريقة استخدام كل واحدة |
+| `sqlmap/sqlmap features and how to use.pdf` | كل features الـ sqlmap وطريقة استخدام كل واحدة |
+| `Metasploit/metasploit features and how to use.pdf` | كل features الـ Metasploit وطريقة استخدام كل واحدة |
+| `All tools at once/run all tools at once.pdf` | تشغيل كل الأدوات مرة واحدة: 3 طرق + العرض الكامل |
 | `README.md` | فهرس كل الملفات والقواعد |
 | `_sources/` | المصادر (Markdown) وسكربت بناء الـ PDFs `build_pdfs.py` |
-| `old PDF versions (archived)/` | النسخ القديمة (خارج مجلد الـ PDFs) |
 
 **بناء كل الـ PDFs من المصادر:**
 
@@ -343,8 +341,8 @@ Windows:
 ## 10. اللي لسه ما اتعملش أو ما اتتحققش منه
 
 - **Mac و Windows:** الأوامر ما اتجربتش على الأجهزة دي. ده يشمل ملفات التشغيل `.sh` و`.ps1`.
-- **sqlmap و Metasploit:** اتعادوا تثبيتهم مؤقتاً على الجهاز ده لتشغيل 2 نوفمبر (انظر سجل التعديلات)، وتم إزالتهم بعد التشغيل.
-- **التشغيل العام:** اتعمل تشغيل عام كامل مرة إضافية في 2 نوفمبر (الساعة 15:55 UTC)، وده بيحتسب في الحدود اليومية.
+- **sqlmap و Metasploit:** اتعادوا تثبيتهم مؤقتاً على الجهاز ده للتشغيل (انظر سجل التعديلات)، وتم إزالتهم بعد التشغيل.
+- **التشغيل العام:** اتعمل تشغيل عام كامل مرة إضافية (الساعة 15:55 UTC)، وده بيحتسب في الحدود اليومية.
 - **الربط بالتطبيق:** الـ API والـ AI والواجهة مش متوصلين بالأدوات. ده مؤجل حسب الخطة.
 - **قاعدة البيانات:** النتايج مش بتتحفظ فيها من العرض والمعمل.
 
@@ -352,15 +350,18 @@ Windows:
 
 كل ما تعمل حاجة جديدة، ضيف سطر هنا بالتاريخ وايه اللي اتعمل.
 
-| التاريخ | اللي اتعمل |
+| # | اللي اتعمل |
 |---|---|
-| 2 نوفمبر 2026 | تشغيل الأدوات الثلاث في نفس الوقت (`run_all_tools.py`) |
-| 2 نوفمبر 2026 | إضافة عرض كامل (`run_everything.py`) وملفات تشغيل مختصرة للـ Mac والـ Windows |
-| 2 نوفمبر 2026 | تحديث النتايج الحقيقية ليشمل تشغيل 2 نوفمبر |
-| 2 نوفمبر 2026 | تحديث دليل المبتدئ بالإنجليزي وإضافة نسخة عربية |
-| 2 نوفمبر 2026 | إضافة شرح أوامر Python بالعربي وشرح الأوامر في دليل العرض |
-| 2 نوفمبر 2026 | إنشاء هذا الملف |
-| 2 نوفمبر 2026 | تشغيل كل الأدوات على المواقع المسموحة (Nmap على scanme.nmap.org، وsqlmap على SekuMart، وMetasploit على loopback) وإنتاج ملف "Output only" |
-| 2 نوفمبر 2026 | تشغيل الأدوات المحلية (nmap وsqlmap وmetasploit وall وparallel) وعرض run_everything المحلي |
-| 2 نوفمبر 2026 | إعادة تثبيت sqlmap وMetasploit مؤقتاً للتشغيل، ثم إزالتهم بعد التشغيل |
-| 2 نوفمبر 2026 | توسيع ملف "Output only" بمخرجات محلية إضافية: sqlmap lab smoke، وإطار الـ 9 وحدات، وكل اختبارات الأدوات (228 اختبار سطر بسطر). مفيش موقع جديد اتفحص |
+| 1 | تشغيل الأدوات الثلاث في نفس الوقت (`run_all_tools.py`) |
+| 2 | إضافة عرض كامل (`run_everything.py`) وملفات تشغيل مختصرة للـ Mac والـ Windows |
+| 3 | تحديث النتايج الحقيقية ليشمل تشغيل الأدوات الثلاث |
+| 4 | تحديث دليل المبتدئ بالإنجليزي وإضافة نسخة عربية |
+| 5 | إضافة شرح أوامر Python بالعربي وشرح الأوامر في دليل العرض |
+| 6 | إنشاء هذا الملف |
+| 7 | تشغيل كل الأدوات على المواقع المسموحة (Nmap على scanme.nmap.org، وsqlmap على SekuMart، وMetasploit على loopback) وإنتاج ملف "Output only" |
+| 8 | تشغيل الأدوات المحلية (nmap وsqlmap وmetasploit وall وparallel) وعرض run_everything المحلي |
+| 9 | إعادة تثبيت sqlmap وMetasploit مؤقتاً للتشغيل، ثم إزالتهم بعد التشغيل |
+| 10 | حذف مجلد النسخ القديمة (old PDF versions (archived)) |
+| 11 | إضافة أدلة منفصلة لكل أداة (Nmap وsqlmap وMetasploit) بكل الـ features وطريقة الاستخدام، ودليل "تشغيل كل الأدوات مرة واحدة" |
+| 12 | إضافة ملاحظة في أدلة الـ Python القديمة: لازم تفعّل `*_ENABLED` قبل المثال |
+| 13 | توسيع ملف "Output only" بمخرجات محلية إضافية: sqlmap lab smoke، وإطار الـ 9 وحدات، وكل اختبارات الأدوات (228 اختبار سطر بسطر). مفيش موقع جديد اتفحص |

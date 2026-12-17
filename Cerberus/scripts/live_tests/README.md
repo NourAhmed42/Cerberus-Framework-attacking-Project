@@ -36,3 +36,15 @@ hermetically; these scripts are the LIVE evidence trail.
 `res_seed_db.py` is an idempotent DB seeder (3 plans + admin) — run from any
 directory if a fresh database needs bootstrapping; it reads `DATABASE_URL`
 from `backend/.env` on its own.
+
+## Tool integration runners (Nmap, sqlmap, Metasploit)
+
+These are separate from the defense suite above. They run real tools and never accept a target from the command line.
+
+- `beginner_tools_lab.py` — local lab only. Modes: `nmap`, `sqlmap`, `metasploit` (simulated), `all`, `parallel`. Nothing is contacted outside `127.0.0.1`.
+- `public_tool_results.py` — one tool on an approved public target. Requires `--confirm-public-tests`. Nmap: `scanme.nmap.org` only. sqlmap: SekuMart product `id` parameter only. Saves to `docs/real_results.json`. Subject to daily limits.
+- `run_all_tools.py` — Nmap and sqlmap on the public targets plus the real Metasploit daemon on a temporary loopback listener, all at once. Requires `--confirm-public-tests` and a running `msfrpcd` (password in `MSF_RPC_PASSWORD`).
+- `sqlmap_framework_smoke.py` and `pentest_framework_smoke.py` — local smoke tests for the sqlmap adapter and the 9-module framework.
+- `../demo/run_everything.py` — one-command demo of the local steps and the no-database tests. Add `--include-public` to also run the public step.
+
+The tool guides are in the `what added and how to use/` folder. Update them whenever a runner changes.

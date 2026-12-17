@@ -1,6 +1,6 @@
 # How to run the tools as a beginner
 
-**Cerberus Framework · local learning guide · 2 November 2026 (Cairo)**
+**Cerberus Framework · local learning guide**
 
 > **Start here:** these commands run a disposable lab on your own computer. They do not scan a website or machine you specify. The lab is deliberately vulnerable and listens only on `127.0.0.1` until the command finishes.
 
@@ -16,7 +16,7 @@
 | **sqlmap** | Real installed sqlmap | Detects the lab's intentional SQL injection. |
 | **Metasploit** | **Simulated**, not the real program | The adapter exchanges and parses a fabricated MessagePack response. The simulator does not scan. |
 
-On 2 November 2026, a separate Linux test ran **all three genuine tools at the same time** in separate engagements: Nmap and sqlmap against approved public practice sites, and the real Metasploit daemon on a temporary loopback listener. That test used a real `msfrpcd`. The beginner commands in this guide still use the local lab, and Metasploit is simulated there. Nmap's results are not automatically passed to Metasploit. The app's API, AI agent, and interface do **not** yet start these modules; that wiring is a later phase.
+A separate Linux test ran **all three genuine tools at the same time** in separate engagements: Nmap and sqlmap against approved public practice sites, and the real Metasploit daemon on a temporary loopback listener. That test used a real `msfrpcd`. The beginner commands in this guide still use the local lab, and Metasploit is simulated there. Nmap's results are not automatically passed to Metasploit. The app's API, AI agent, and interface do **not** yet start these modules; that wiring is a later phase.
 
 ### Choose what you need
 
@@ -185,7 +185,7 @@ The labels mean: **LOCAL LAB** is a temporary target on your computer; **SIMULAT
 
 ### Optional: public-site runs
 
-These runs contact approved public sites, so use them only when you need a fresh capture. Each needs `--confirm-public-tests`, and each counts toward a daily limit (Nmap about 10 per 24 hours, sqlmap 6 per 24 hours). They save results to `docs/real_results.json`. The runners accept no target from you.
+These runs contact approved public sites, so use them only when you need a fresh capture. Each needs `--confirm-public-tests`, and each counts toward a daily limit (Nmap: the operator allows about 12 per day and Cerberus stops at 10 per rolling 24 hours; sqlmap: 6 per 24 hours). They save results to `docs/real_results.json`. The runners accept no target from you.
 
 - **Nmap on `scanme.nmap.org` only:** `public_tool_results.py nmap --confirm-public-tests`
 - **sqlmap on the SekuMart `id` parameter only:** `public_tool_results.py sqlmap --confirm-public-tests`
@@ -248,7 +248,7 @@ All paths are relative to the project root. `.env` is private; `.env.example` is
 | `scripts/live_tests/public_tool_results.py` | Optional public-site runs for Nmap or sqlmap only. Needs `--confirm-public-tests`. |
 | `scripts/live_tests/run_all_tools.py` | Optional concurrent run of all three tools, with real Metasploit on loopback. Needs `--confirm-public-tests`. |
 | `docs/real_results.json` | Saved results, labelled public, local-lab and simulated. The real-results PDF is built from it. |
-| `docs/all_tools_result/run-all-tools.json` | Saved output of the 2 November all-tools run. |
+| `docs/all_tools_result/run-all-tools.json` | Saved output of the all-tools run. |
 | `backend/requirements.txt` and `backend/.venv/` | Backend dependencies and the local Python environment. The virtual environment is not committed. |
 | `backend/.env` / `backend/.env.example` | Private settings / example settings. Exported variables take precedence. Do not commit secrets. |
 | `backend/app/ai_engine/pentest/tools/` | External adapters: `nmap_adapter.py`, `sqlmap_adapter.py`, `metasploit_adapter.py`, and the tool registry. |
@@ -312,7 +312,7 @@ The canonical output is `docs/how to run the tools as beginner.pdf`. Inspect eac
 
 ### What was checked for this edition
 
-On 2 November 2026 (Linux sandbox) the following passed: the single-tool Nmap and simulated Metasploit runs, the `all` and `parallel` local runs, the one-command demo's local steps, and 228 automated tests that need no database. The full backend suite passed with 385 tests against a temporary database. The beginner sequential plan and separate concurrent engagements use a **simulated** Metasploit endpoint. Separately, a Linux test on 2 November ran genuine Nmap, sqlmap and Metasploit at the same time (see the all-tools PDF and the real-results PDF for the dated output). Nmap's results are not automatically passed to Metasploit. The Mac and Windows instructions were written for those systems but were **not executed on macOS or Windows** for this edition.
+On the Linux sandbox the following passed: the single-tool Nmap and simulated Metasploit runs, the `all` and `parallel` local runs, the one-command demo's local steps, and 228 automated tests that need no database. The full backend suite passed with 385 tests against a temporary database. The beginner sequential plan and separate concurrent engagements use a **simulated** Metasploit endpoint. Separately, a Linux test ran genuine Nmap, sqlmap and Metasploit at the same time (see the all-tools PDF and the real-results PDF for the dated output). Nmap's results are not automatically passed to Metasploit. The Mac and Windows instructions were written for those systems but were **not executed on macOS or Windows** for this edition.
 
 The lab does not need the full app. It checks recognizable results, not just a process exit code.
 

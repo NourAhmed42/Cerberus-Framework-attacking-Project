@@ -1,6 +1,6 @@
 # Cerberus attack framework: what was added and how it is wired
 
-**Updated: 2 November 2026 (Cairo) · Project commit `59dc2b7` on top of `bf543af`**
+**Project commit `59dc2b7` on top of `bf543af`**
 
 > **Authorization first.** Test only systems you own or have written permission to test, and only with tools the system's operator allows. Every module checks scope before it runs, but those checks do not replace permission.
 
@@ -61,8 +61,8 @@ Only use a public site for a tool its operator allows. This table is the project
 
 | Site | Tool used | Permission | Status |
 |---|---|---|---|
-| `scanme.nmap.org` | Nmap only | Operator allows Nmap scans (about 12 per day), no exploits or denial of service | Captured 2026-10-28 (01:53 UTC): ports 22, 80, 443 open |
-| `sekumart.sekuripy.hr`, product `id` parameter | sqlmap only | Operator's public SQL injection practice site | Captured 2026-10-28 (01:53 UTC): error-based injection in GET `id` |
+| `scanme.nmap.org` | Nmap only | Operator allows Nmap scans (about 12 per day), no exploits or denial of service | Captured 01:53 UTC (earlier run): ports 22, 80, 443 open |
+| `sekumart.sekuripy.hr`, product `id` parameter | sqlmap only | Operator's public SQL injection practice site | Captured 01:53 UTC (earlier run): error-based injection in GET `id` |
 | Metasploit | Metasploit | No public site permits it | **Not tested publicly.** Tested only on loopback. |
 | `demo.testfire.net` | — | Not used. An older guide listed it, but no permission for these tools is recorded here. | Do not use for these tests until its terms are checked. |
 
@@ -71,11 +71,11 @@ Only use a public site for a tool its operator allows. This table is the project
 | Check | Result (as recorded) |
 |---|---|
 | Pentest unit tests, no database (`--noconftest`) | **228 passed**, 2 deselected (database persistence tests) |
-| Full backend suite, 2 Nov 2026 (rebuilt environment, PostgreSQL and Redis on throwaway instances) | **385 passed.** An isolation fix was added to `backend/tests/conftest.py`: the test run now clears only `abuse:*` Redis counters between tests. |
+| Full backend suite (rebuilt environment, PostgreSQL and Redis on throwaway instances) | **385 passed.** An isolation fix was added to `backend/tests/conftest.py`: the test run now clears only `abuse:*` Redis counters between tests. |
 | Beginner lab (`nmap`, `sqlmap`, `all`, `parallel`) on a local lab | PASS with real Nmap and real sqlmap. Metasploit is simulated. |
 | sqlmap smoke test, local lab | PASS: GET and form POST injection, controls, redirects, two concurrent scans |
-| Metasploit 6.5.9 real `msfrpcd`, loopback only | PASS on 2 Nov 2026 with a newer package build: IPv4 and IPv6 open ports found, out-of-scope target refused, exploit module refused. Earlier combined run with real Nmap and sqlmap also passed. |
-| Public Nmap and sqlmap | Captured 2026-10-28 (see section 4). Not repeated in this update. |
+| Metasploit 6.5.9 real `msfrpcd`, loopback only | PASS with a newer package build: IPv4 and IPv6 open ports found, out-of-scope target refused, exploit module refused. Earlier combined run with real Nmap and sqlmap also passed. |
+| Public Nmap and sqlmap | Captured in the earlier public run (see section 4). Not repeated in this update. |
 
 ## 6. Known limits
 

@@ -1,6 +1,6 @@
 # Cerberus tools in the VS Code terminal: verification steps
 
-**Updated: 2 November 2026 (Cairo) · MacBook (zsh) and Windows (PowerShell)**
+**MacBook (zsh) and Windows (PowerShell)**
 
 This guide runs the tool checks from the VS Code terminal. Open the terminal with **Terminal → New Terminal** (on a Mac you can also press `` Ctrl+` `` or `Cmd+J`).
 
@@ -98,7 +98,7 @@ A `FAILED` line, a missing-tool message, or an `ERROR` is **not** a pass. Read t
 
 ## 4. Test the real Metasploit daemon (optional)
 
-This needs the Metasploit program and `msfrpcd` running. The full steps are in **metasploit steps to check up.pdf**. Do not run it against any public site.
+This needs the Metasploit program and `msfrpcd` running. The full steps are in **metasploit features and how to use.pdf**. Do not run it against any public site.
 
 ## 5. Public websites: not run from the terminal
 

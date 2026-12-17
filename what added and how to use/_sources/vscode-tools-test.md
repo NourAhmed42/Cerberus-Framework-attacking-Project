@@ -1,6 +1,6 @@
 # VS Code tools test: run each Cerberus tool separately, all together, or at the same time
 
-**Updated: 2 November 2026 (Cairo) · MacBook (zsh) and Windows (PowerShell)**
+**MacBook (zsh) and Windows (PowerShell)**
 
 This page is for the team demo. It shows three ways to run the tools from the VS Code terminal:
 
@@ -130,7 +130,7 @@ Add `--include-public` to either command to include the public run. Set `MSF_RPC
 
 ## 5. What a good demo run looks like
 
-This is the summary from the test run on 2 November 2026 (Linux, local-only steps):
+This is the summary from the local test run (Linux, local-only steps):
 
 ```text
   Step                                    Label                       Status     Time  Note
